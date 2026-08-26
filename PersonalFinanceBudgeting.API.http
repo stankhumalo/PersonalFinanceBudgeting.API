@@ -1,0 +1,6 @@
+@PersonalFinanceBudgeting.API_HostAddress = http://localhost:5144
+
+GET {{PersonalFinanceBudgeting.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

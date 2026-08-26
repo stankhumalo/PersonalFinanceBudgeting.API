@@ -1,0 +1,149 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using PersonalFinanceBudgeting.Models.Account;
+using PersonalFinanceBudgeting.Models;
+using PersonalFinanceBudgeting.Services;
+using PersonalFinanceBudgeting.API.Models;
+using PersonalFinanceBudgeting.API.Data;
+using PersonalFinanceBudgeting.API.Services;
+using System.Diagnostics;
+
+namespace PersonalFinanceBudgeting.API.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class AccountController : ControllerBase
+    {
+        private readonly AccountService _accountService;
+
+
+        private readonly AccountStore _accountStore;
+
+        public AccountController(AccountStore accountStore, AccountService accountService)
+        {
+            _accountStore = accountStore;
+            _accountService = accountService;
+
+        }
+
+        private Account? FindAccount(int id)
+        {
+            return _accountStore.Accounts
+                .FirstOrDefault(account => account.UserID == id);
+        }
+
+        [HttpGet]
+        public List<Account> GetAccount()
+        {
+
+            return _accountStore.Accounts;
+        }
+
+        [HttpGet("{id}")]
+        public ActionResult<Account> GetUserID(int id)
+        {
+
+            Account? account = FindAccount(id);
+
+            if (account == null)
+            {
+                return NotFound();
+            }
+
+            return account;
+        }
+
+        [HttpPost("{id}/deposit")]
+        public ActionResult<Account> DepositAmount(int id, DepositRequest request)
+        {
+            Account? account = FindAccount(id);
+            if (account == null)
+            {
+                return NotFound();
+            }
+
+            DepositResult result = _accountService.Deposit(account, request.Amount);
+
+            switch (result)
+            {
+                case DepositResult.Success:
+                    return account;
+
+                case DepositResult.InvalidAmount:
+                    return BadRequest("Invalid Amount");
+            }
+            return account;
+        }
+
+        [HttpPost("{id}/withdraw")]
+        public ActionResult<Account> WithdrawAmount(int id, WithdrawRequest request)
+        {
+            Account? account = FindAccount(id);
+            if (account == null)
+            {
+                return NotFound();
+            }
+
+            WithdrawResult result = _accountService.Withdraw(account, request.Amount);
+
+            switch (result)
+            {
+                case WithdrawResult.Success:
+                    return account;
+
+                case WithdrawResult.InvalidAmount:
+                    return BadRequest("Invalid Amount");
+
+                case WithdrawResult.InsufficientFunds:
+                    return BadRequest("Insufficient Funds");
+            }
+            return account;
+        }
+
+        [HttpPost("{id}/transfer/{id2}")]
+        public ActionResult<decimal> TransferAmount(int id, int id2, TransferRequest request)
+        {
+
+            Account? account1 = FindAccount(id);
+            Account? account2 = FindAccount(id2);
+
+            if (account1 == null || account2 == null)
+            {
+                return NotFound();
+            }
+
+            TransferResult result = _accountService.Transfer(account1, account2, request.Amount);
+
+            switch (result)
+            {
+                case TransferResult.Success:
+                    return request.Amount;
+
+                case TransferResult.InvalidAmount:
+                    return BadRequest("Invalid Input");
+
+                case TransferResult.InsufficientFunds:
+                    return BadRequest("Insufficient Funds");
+
+            }
+            return BadRequest();
+        }
+
+        [HttpGet("{id}/transactions")]
+        public ActionResult<List<Transaction>> GetTransactions(int id)
+        {
+            Account? account = FindAccount(id);
+
+            if (account == null)
+            {
+                return NotFound();
+            }
+
+            return account.Transactions;
+
+        }
+    }
+}
