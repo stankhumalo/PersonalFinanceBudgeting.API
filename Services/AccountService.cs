@@ -2,10 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using PersonalFinanceBudgeting.Models.Account;
 using PersonalFinanceBudgeting.Models;
 using PersonalFinanceBudgeting.Services;
 using PersonalFinanceBudgeting.API.Services;
+using PersonalFinanceBudgeting.API.Data;
+
+
 
 namespace PersonalFinanceBudgeting.Services
 {
@@ -24,15 +26,16 @@ namespace PersonalFinanceBudgeting.Services
             Transaction transaction = new Transaction
             {
                 Amount = amount,
-                Date = DateTime.Now,
+                Date = DateTime.UtcNow,
                 Payee = "User",
-                Account = account.AccountType,
+                Account = account,
                 Description = "Deposit"
             };
 
             account.Transactions.Add(transaction);
 
             return DepositResult.Success;
+
         }
 
         public WithdrawResult Withdraw(Account account, decimal amount)
@@ -52,9 +55,9 @@ namespace PersonalFinanceBudgeting.Services
             Transaction transaction = new Transaction
             {
                 Amount = amount,
-                Date = DateTime.Now,
+                Date = DateTime.UtcNow,
                 Payee = "User",
-                Account = account.AccountType,
+                Account = account,
                 Description = "Withdrawal"
             };
 
@@ -84,18 +87,18 @@ namespace PersonalFinanceBudgeting.Services
             Transaction sourceTransaction = new Transaction
             {
                 Amount = amount,
-                Date = DateTime.Now,
+                Date = DateTime.UtcNow,
                 Payee = destinationAccount.AccountType,
-                Account = sourceAccount.AccountType,
+                Account = sourceAccount,
                 Description = "Transfer Out"
             };
 
             Transaction destinationTransaction = new Transaction
             {
                 Amount = amount,
-                Date = DateTime.Now,
+                Date = DateTime.UtcNow,
                 Payee = sourceAccount.AccountType,
-                Account = destinationAccount.AccountType,
+                Account = destinationAccount,
                 Description = "Transfer In"
             };
 

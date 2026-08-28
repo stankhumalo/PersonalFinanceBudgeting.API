@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using PersonalFinanceBudgeting.Models.Account;
 using PersonalFinanceBudgeting.Models;
 using PersonalFinanceBudgeting.Services;
 using PersonalFinanceBudgeting.API.Models;
 using PersonalFinanceBudgeting.API.Data;
 using PersonalFinanceBudgeting.API.Services;
+using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
 
 namespace PersonalFinanceBudgeting.API.Controllers
@@ -18,20 +18,18 @@ namespace PersonalFinanceBudgeting.API.Controllers
     public class AccountController : ControllerBase
     {
         private readonly AccountService _accountService;
+        private readonly ApplicationDbContext _context;
 
-
-        private readonly AccountStore _accountStore;
-
-        public AccountController(AccountStore accountStore, AccountService accountService)
+        public AccountController(ApplicationDbContext context, AccountService accountService)
         {
-            _accountStore = accountStore;
+            _context = context;
             _accountService = accountService;
 
         }
 
         private Account? FindAccount(int id)
         {
-            return _accountStore.Accounts
+            return _context.Accounts
                 .FirstOrDefault(account => account.UserID == id);
         }
 
@@ -39,7 +37,7 @@ namespace PersonalFinanceBudgeting.API.Controllers
         public List<Account> GetAccount()
         {
 
-            return _accountStore.Accounts;
+            return _context.Accounts.ToList();
         }
 
         [HttpGet("{id}")]
@@ -70,6 +68,8 @@ namespace PersonalFinanceBudgeting.API.Controllers
             switch (result)
             {
                 case DepositResult.Success:
+                    _context.SaveChanges();
+
                     return account;
 
                 case DepositResult.InvalidAmount:
@@ -92,6 +92,7 @@ namespace PersonalFinanceBudgeting.API.Controllers
             switch (result)
             {
                 case WithdrawResult.Success:
+                    _context.SaveChanges();
                     return account;
 
                 case WithdrawResult.InvalidAmount:
@@ -120,6 +121,7 @@ namespace PersonalFinanceBudgeting.API.Controllers
             switch (result)
             {
                 case TransferResult.Success:
+                    _context.SaveChanges();
                     return request.Amount;
 
                 case TransferResult.InvalidAmount:
@@ -129,13 +131,16 @@ namespace PersonalFinanceBudgeting.API.Controllers
                     return BadRequest("Insufficient Funds");
 
             }
+
             return BadRequest();
         }
 
         [HttpGet("{id}/transactions")]
         public ActionResult<List<Transaction>> GetTransactions(int id)
         {
-            Account? account = FindAccount(id);
+            Account? account = _context.Accounts
+                .Include(account => account.Transactions)
+                .FirstOrDefault(account => account.UserID == id);
 
             if (account == null)
             {
@@ -143,7 +148,6 @@ namespace PersonalFinanceBudgeting.API.Controllers
             }
 
             return account.Transactions;
-
         }
     }
 }

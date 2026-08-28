@@ -5,7 +5,6 @@ using System.Threading.Tasks;
 using PersonalFinanceBudgeting.API.Models;
 using PersonalFinanceBudgeting.Services;
 using PersonalFinanceBudgeting.Models;
-using PersonalFinanceBudgeting.Models.Account;
 namespace PersonalFinanceBudgeting.API.Data
 {
     public class AccountStore
