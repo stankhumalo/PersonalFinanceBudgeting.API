@@ -136,18 +136,30 @@ namespace PersonalFinanceBudgeting.API.Controllers
         }
 
         [HttpGet("{id}/transactions")]
-        public ActionResult<List<Transaction>> GetTransactions(int id)
+        public ActionResult<List<TransactionResponse>> GetTransactions(int id)
         {
-            Account? account = _context.Accounts
-                .Include(account => account.Transactions)
-                .FirstOrDefault(account => account.UserID == id);
+            Account? account = FindAccount(id);
 
             if (account == null)
             {
                 return NotFound();
             }
 
-            return account.Transactions;
+            List<TransactionResponse> transactions = _context.Transactions
+                .Where(transaction => transaction.AccountID == account.AccountID)
+                .Select(transaction => new TransactionResponse
+                {
+                    TransactionID = transaction.TransactionID,
+                    Amount = transaction.Amount,
+                    Date = transaction.Date,
+                    Payee = transaction.Payee,
+                    Description = transaction.Description,
+                    AccountID = transaction.AccountID,
+                    AccountType = account.AccountType
+                })
+                .ToList();
+
+            return transactions;
         }
     }
 }
