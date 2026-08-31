@@ -1,3 +1,4 @@
+
 # Personal Finance Budgeting
 
 A full-stack personal finance application built with **C#, ASP.NET Core, React, and PostgreSQL**.
@@ -167,5 +168,8 @@ Planned improvements include:
 **Stanley Khumalo**
 
 Software Engineering | C#/.NET | React | SQL | UX Design
+
+<img width="825" height="616" alt="deposit" src="https://github.com/user-attachments/assets/3c4a823b-f381-4f4f-8f80-26dccfc9aa09" />
+<img width="748" height="614" alt="personal finance" src="https://github.com/user-attachments/assets/f887a45a-9b68-459b-8186-3e5531216cf5" />
 
 [GitHub](https://github.com/stankhumalo)
