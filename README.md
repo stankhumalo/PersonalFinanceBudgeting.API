@@ -12,7 +12,7 @@ The application is designed to help users manage their finances through checking
 * Withdraw money from an account
 * Transaction history
 * Deposit and withdrawal transaction tracking
-* * Money transfers between accounts
+* Money transfers between accounts
 * Interactive transaction history
 * REST API for account operations
 * React frontend connected to an ASP.NET Core backend
