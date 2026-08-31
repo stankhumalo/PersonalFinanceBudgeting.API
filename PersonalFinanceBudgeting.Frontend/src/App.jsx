@@ -20,18 +20,28 @@ function App() {
   }, []);
 
   return (
-    <div>
-      <h1>Personal Finance Budgeting</h1>
+    <div className="app">
+      <header className="header">
+        <h1>Personal Finance</h1>
+        <p>Manage your accounts and track your finances.</p>
+      </header>
 
-      <h2>Accounts</h2>
+      <main>
+        <section>
+          <h2>My Accounts</h2>
 
-      {accounts.map((account) => (
-        <AccountCard
-          key={account.accountID}
-          account={account}
-          onAccountUpdated={loadAccounts}
-        />
-      ))}
+          <div className="accounts">
+            {accounts.map((account) => (
+              <AccountCard
+                key={account.accountID}
+                account={account}
+                accounts={accounts}
+                onAccountUpdated={loadAccounts}
+              />
+            ))}
+          </div>
+        </section>
+      </main>
     </div>
   );
 }

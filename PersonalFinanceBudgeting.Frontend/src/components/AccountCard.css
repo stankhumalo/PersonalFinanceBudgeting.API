@@ -1,0 +1,164 @@
+.account-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.account-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.account-label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #666;
+}
+
+.account-header h3 {
+  margin: 4px 0 0;
+  font-size: 20px;
+  color: #111;
+}
+
+.account-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eeeeee;
+
+  font-size: 18px;
+  font-weight: bold;
+  color: #111;
+}
+
+.account-balance {
+  margin-top: 28px;
+  padding: 18px;
+
+  background: #f5f5f5;
+  border-radius: 12px;
+}
+
+.account-balance p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+}
+
+.account-balance h2 {
+  margin: 0;
+
+  font-size: 36px;
+  font-weight: 700;
+
+  letter-spacing: -1px;
+
+  color: #111;
+}
+
+.account-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.account-actions button {
+  flex: 1;
+
+  padding: 11px 14px;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.deposit-button {
+  background: #e8f7ee;
+  color: #16803c;
+}
+
+.withdraw-button {
+  background: #fdecec;
+  color: #c62828;
+}
+
+.transfer-button {
+  background: #eeeeff;
+  color: #4444a8;
+}
+
+.account-actions button:hover {
+  opacity: 0.8;
+}
+
+.transaction-form {
+  margin-top: 20px;
+  padding: 18px;
+
+  background: #f7f7f7;
+  border-radius: 10px;
+}
+
+.transaction-form h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  color: #111;
+}
+
+.transaction-form input,
+.transaction-form select {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 11px;
+
+  border: 1px solid #d5d5d5;
+  border-radius: 7px;
+
+  background: white;
+
+  font-size: 14px;
+  color: #111;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.form-actions button {
+  padding: 9px 14px;
+
+  border: none;
+  border-radius: 7px;
+
+  cursor: pointer;
+}
+
+.form-actions button:first-child {
+  background: #222;
+  color: white;
+}
+
+.form-actions button:last-child {
+  background: #e5e5e5;
+  color: #333;
+}

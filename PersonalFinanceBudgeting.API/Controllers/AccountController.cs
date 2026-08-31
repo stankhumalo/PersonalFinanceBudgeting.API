@@ -36,8 +36,9 @@ namespace PersonalFinanceBudgeting.API.Controllers
         [HttpGet]
         public List<Account> GetAccount()
         {
-
-            return _context.Accounts.ToList();
+            return _context.Accounts
+                .OrderBy(account => account.AccountType == "Checking" ? 0 : 1)
+                .ToList();
         }
 
         [HttpGet("{id}")]

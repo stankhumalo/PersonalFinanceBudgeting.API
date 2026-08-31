@@ -1,0 +1,119 @@
+.transaction-list {
+  margin-top: 30px;
+}
+
+.transaction-toggle {
+  width: 100%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 12px 0;
+
+  background: none;
+  border: none;
+
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.transaction-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.transaction-heading > span:first-child {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.transaction-hint {
+  font-size: 12px;
+  font-weight: normal;
+  color: #777;
+}
+
+.transaction-arrow {
+  font-size: 12px;
+  color: #777;
+}
+
+.transaction-container {
+  margin-top: 5px;
+}
+
+.transaction {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px 0;
+
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.transaction-icon {
+  width: 36px;
+  height: 36px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f0f0f0;
+
+  font-weight: bold;
+}
+
+.transaction-details {
+  flex: 1;
+}
+
+.transaction-details p {
+  margin: 3px 0;
+}
+
+.transaction-description {
+  font-weight: bold;
+}
+
+.transaction-payee {
+  font-size: 13px;
+  color: #666;
+}
+
+.transaction-right {
+  text-align: right;
+}
+
+.transaction-right p {
+  margin: 0;
+}
+
+.transaction-amount {
+  font-weight: bold;
+}
+
+.transaction-amount.positive {
+  color: green;
+}
+
+.transaction-amount.negative {
+  color: red;
+}
+
+.transaction-date {
+  margin-top: 4px !important;
+  font-size: 12px;
+  color: #777;
+}
+
+.no-transactions {
+  color: #777;
+  font-size: 14px;
+}
